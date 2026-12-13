@@ -321,6 +321,39 @@ async function createMeetingNote(ev, d) {
   await app.workspace.getLeaf("tab").openFile(file);
 }
 
+// Open Apple's Calendar app at the event's date and time.
+// iPhone/iPad: the calshow: link takes seconds since 2001-01-01.
+// Mac: Calendar has no such link, so ask it through AppleScript.
+function openInAppleCalendar(ev) {
+  const when = ev.allDay ? day.set({ hour: 9 }) : ev.start;
+  if (app.isMobile) {
+    const secs = Math.round(when.toSeconds() - DateTime.fromISO("2001-01-01T00:00:00Z").toSeconds());
+    window.open(`calshow:${secs}`);
+    return;
+  }
+  if (typeof process === "undefined" || process.platform !== "darwin") return openCalendar();
+  const script = [
+    "set d to current date",
+    "set day of d to 1",
+    `set year of d to ${when.year}`,
+    `set month of d to ${when.month}`,
+    `set day of d to ${when.day}`,
+    `set time of d to ${when.hour * 3600 + when.minute * 60}`,
+    'tell application "Calendar"',
+    "activate",
+    "switch view to day view",
+    "view calendar at d",
+    "end tell",
+  ];
+  const args = script.flatMap((l) => ["-e", l]);
+  window.require("child_process").execFile("osascript", args, (err) => {
+    if (err) {
+      console.warn("Tomorrow agenda: couldn't open Calendar", err);
+      new Notice("Couldn't open Calendar.");
+    }
+  });
+}
+
 function openCalendar() {
   if (typeof fc.activateView === "function") fc.activateView();
   else new Notice("Couldn't open Full Calendar.");
@@ -453,7 +486,7 @@ function renderDetails(wrap, ev) {
   const join = callLink(d);
   if (join) button(actions, "Join call", "mod-cta", () => window.open(join));
   button(actions, "Create meeting note", "", () => createMeetingNote(ev, d).catch((e) => new Notice(`Couldn't create note: ${e.message}`)));
-  button(actions, "Open in Calendar", "", openCalendar);
+  button(actions, "Open in Calendar", "", () => openInAppleCalendar(ev));
 }
 
 function toggle(id) {
