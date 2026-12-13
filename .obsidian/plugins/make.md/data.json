@@ -39,12 +39,12 @@
   "deleteFileOption": "trash",
   "expandedSpaces": [
     "//Tags",
-    "//Templates",
     "//People",
     "//Live with ADHD",
     "//Logs",
+    "//Daily",
     "/",
-    "//Daily"
+    "//Templates"
   ],
   "expandFolderOnClick": true,
   "spacesFolder": "Tags",
