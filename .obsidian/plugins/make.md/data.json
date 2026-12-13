@@ -42,9 +42,10 @@
     "//People",
     "//Live with ADHD",
     "//Logs",
-    "//Daily",
+    "//Templates",
+    "//",
     "/",
-    "//Templates"
+    "//Daily"
   ],
   "expandFolderOnClick": true,
   "spacesFolder": "Tags",
