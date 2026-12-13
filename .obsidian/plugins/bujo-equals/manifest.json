@@ -1,0 +1,9 @@
+{
+  "id": "bujo-equals",
+  "name": "Bujo Equals",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.7",
+  "description": "'= ' lines behave like list items: '- = ' converts to '= ', Enter continues with '- '.",
+  "author": "local",
+  "isDesktopOnly": false
+}

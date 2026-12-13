@@ -1,0 +1,36 @@
+# Allowlist: everything is ignored unless named here, so notes are never committed.
+*
+
+# Let git look inside these folders
+!.obsidian/
+!.obsidian/plugins/
+!.obsidian/plugins/*/
+!.obsidian/themes/
+!.obsidian/themes/*/
+!.space/
+!Templates/
+!Templates/**/
+
+!.gitignore
+
+# Obsidian settings (workspace layout files stay ignored)
+!.obsidian/*.json
+.obsidian/workspace*.json
+
+# Plugin settings and versions (plugin code stays ignored)
+!.obsidian/plugins/*/data.json
+!.obsidian/plugins/*/manifest.json
+!.obsidian/plugins/easy typing/user-rules.json
+!.obsidian/themes/*/manifest.json
+
+# These hold passwords, API keys, cookies or terminal history
+.obsidian/plugins/obsidian-weread-plugin/data.json
+.obsidian/plugins/obsidian-full-calendar/data.json
+.obsidian/plugins/lean-terminal/data.json
+
+# Make.md space settings (its index databases stay ignored)
+!.space/def.json
+!.space/waypoints.json
+
+# Templates
+!Templates/**/*.md
