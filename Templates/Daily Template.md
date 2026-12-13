@@ -1,13 +1,23 @@
 ---
 date: <% tp.date.now("YYYY-MM-DD", 0, tp.file.title, "YYYYMMDD dddd") %>
 ---
-## 🗒️ Log
+# ☑️ TODO
+
+
+# 🗒️ Log
 
 
 
-## 🙏 Gratitude
+# 🙏 Gratitude
 
 
 
-## 📝 Quick Log
+# 📝 Quick Log
 
+
+
+# 📅 Tomorrow
+
+```dataviewjs
+await dv.view("Templates/views/tomorrow")
+```
