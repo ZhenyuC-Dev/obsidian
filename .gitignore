@@ -29,6 +29,10 @@
 !.obsidian/plugins/bujo-equals/test/
 !.obsidian/plugins/bujo-equals/test/*.mjs
 
+# Make.md code is kept too
+!.obsidian/plugins/make.md/main.js
+!.obsidian/plugins/make.md/styles.css
+
 # These hold passwords, API keys, cookies or terminal history
 .obsidian/plugins/obsidian-weread-plugin/data.json
 .obsidian/plugins/obsidian-full-calendar/data.json
