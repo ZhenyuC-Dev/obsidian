@@ -15,7 +15,7 @@
 	transform: none;
 	filter: none;
 	text-shadow: none;
-	color: var(--bb-marker-color, var(--text-muted));
+	color: var(--list-marker-color, var(--text-faint));
 	line-height: 1;
 }
 
