@@ -23,6 +23,12 @@
 !.obsidian/plugins/easy typing/user-rules.json
 !.obsidian/themes/*/manifest.json
 
+# Local plugin, not in the community store, so keep its code
+!.obsidian/plugins/bujo-equals/*.js
+!.obsidian/plugins/bujo-equals/*.css
+!.obsidian/plugins/bujo-equals/test/
+!.obsidian/plugins/bujo-equals/test/*.mjs
+
 # These hold passwords, API keys, cookies or terminal history
 .obsidian/plugins/obsidian-weread-plugin/data.json
 .obsidian/plugins/obsidian-full-calendar/data.json
@@ -34,3 +40,6 @@
 
 # Templates
 !Templates/**/*.md
+
+!Templates/**/*.js
+!Templates/**/*.css

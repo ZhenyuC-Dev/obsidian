@@ -16,7 +16,7 @@
         }
       },
       "copyLinkToClipboard": false,
-      "captureTo": "Logs/log-{{DATE:YYYYMMDD dddd}}",
+      "captureTo": "{{DAILY}}",
       "captureToActiveFile": false,
       "captureToCanvasNodeId": "",
       "activeFileWritePosition": "cursor",
@@ -27,7 +27,7 @@
       },
       "format": {
         "enabled": true,
-        "format": "\n{{TIME}}: \n{{VALUE}}"
+        "format": "\n{{TIME}}: \n- {{VALUE}}\n"
       },
       "insertAfter": {
         "enabled": false,
@@ -55,7 +55,7 @@
       "task": false,
       "openFile": true,
       "fileOpening": {
-        "location": "right-sidebar",
+        "location": "split",
         "direction": "vertical",
         "mode": "default",
         "focus": true

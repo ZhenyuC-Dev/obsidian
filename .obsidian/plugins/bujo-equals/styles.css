@@ -1,0 +1,26 @@
+/* Bujo Equals — "=" / "o" bullets for "- = text" / "- o text" items, drawn in the same
+   .list-bullet::after box Obsidian (and Better Bujo) use for the dash. */
+.markdown-rendered li.bbe-eq > .list-bullet::after,
+.markdown-rendered li.bbe-eq > p > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-content .cm-line.HyperMD-list-line.bbe-eq:not(.HyperMD-task-line) .list-bullet::after,
+.markdown-rendered li.bbe-o > .list-bullet::after,
+.markdown-rendered li.bbe-o > p > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-content .cm-line.HyperMD-list-line.bbe-o:not(.HyperMD-task-line) .list-bullet::after {
+	content: "=";
+	width: auto;
+	height: auto;
+	border: none;
+	border-radius: 0;
+	background-color: transparent;
+	transform: none;
+	filter: none;
+	text-shadow: none;
+	color: var(--bb-marker-color, var(--text-muted));
+	line-height: 1;
+}
+
+.markdown-rendered li.bbe-o > .list-bullet::after,
+.markdown-rendered li.bbe-o > p > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-content .cm-line.HyperMD-list-line.bbe-o:not(.HyperMD-task-line) .list-bullet::after {
+	content: "o";
+}
