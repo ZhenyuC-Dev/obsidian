@@ -17,19 +17,15 @@
 !.obsidian/*.json
 .obsidian/workspace*.json
 
-# Plugin settings and versions (plugin code stays ignored)
+# Plugin settings and versions
 !.obsidian/plugins/*/data.json
 !.obsidian/plugins/*/manifest.json
 !.obsidian/plugins/easy typing/user-rules.json
 !.obsidian/themes/*/manifest.json
 
-# Bujo Equals release files only
-!.obsidian/plugins/bujo-equals/main.js
-!.obsidian/plugins/bujo-equals/styles.css
-
-# Make.md code is kept too
-!.obsidian/plugins/make.md/main.js
-!.obsidian/plugins/make.md/styles.css
+# Installed plugin release files
+!.obsidian/plugins/*/main.js
+!.obsidian/plugins/*/styles.css
 
 # These hold passwords, API keys, cookies or terminal history
 .obsidian/plugins/obsidian-weread-plugin/data.json
