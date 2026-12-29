@@ -1,14 +1,10 @@
 [
+  "bujo-equals",
   "calendar",
   "dataview",
-  "lean-terminal",
-  "quickadd",
-  "obsidian-tasks-plugin",
   "templater-obsidian",
+  "lean-terminal",
   "obsidian-weread-plugin",
-  "easy-typing-obsidian",
-  "make-md",
-  "obsidian-full-calendar",
-  "bujo-equals",
-  "editing-toolbar"
+  "obsidian-vimrc-support",
+  "quickadd"
 ]

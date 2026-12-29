@@ -38,14 +38,27 @@
   "vaultSelector": true,
   "deleteFileOption": "trash",
   "expandedSpaces": [
-    "/",
     "//Tags",
-    "//ReadItLater",
-    "//Templates",
-    "//People",
-    "//Live with ADHD",
     "//Logs",
-    "//Notes"
+    "//Misc",
+    "//Misc/Misc/Visa/Misc/Visa/US Visa",
+    "//Workflows",
+    "//Workflows/Workflows/attachments",
+    "//Chess",
+    "//Chess/Chess/Caro-Kann",
+    "Daily",
+    "//Workflows/Workflows/出生证明",
+    "//Workflows/Workflows/SUSTC-Degree",
+    "//Paperwork/Paperwork/Reimburse",
+    "//Paperwork/Paperwork/SUSTC-Degree",
+    "//Paperwork/Paperwork/Degree-Attachments",
+    "/",
+    "//Health",
+    "//Paperwork",
+    "//Paperwork/Paperwork/出生证明",
+    "//Paperwork/Paperwork/户口本/Paperwork/户口本/attachments",
+    "//Paperwork/Paperwork/出生证明/Paperwork/出生证明/attachments",
+    "//Live with ADHD"
   ],
   "expandFolderOnClick": true,
   "spacesFolder": "Tags",
@@ -55,7 +68,6 @@
   "spaceSubFolder": ".space",
   "hiddenFiles": [
     "Tags",
-    "Templates",
     "Daily/attachments"
   ],
   "hiddenExtensions": [

@@ -1,4 +1,7 @@
 {
   "showRibbon": false,
-  "cssTheme": "Things"
+  "cssTheme": "Things",
+  "enabledCssSnippets": [
+    "VimCursor"
+  ]
 }

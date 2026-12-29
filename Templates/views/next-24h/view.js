@@ -323,7 +323,7 @@ async function createMeetingNote(ev, d) {
       "---",
       `# ${ev.title}`,
       "",
-      `From [[${page.file.name}]]`,
+      `From [[${window.moment().format("YYYYMMDD dddd")}]]`,
       "",
       "## Notes",
       "",

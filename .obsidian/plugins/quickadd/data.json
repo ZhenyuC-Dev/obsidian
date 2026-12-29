@@ -3,67 +3,167 @@
     {
       "id": "baedfdc6-b95d-4f64-bc67-e286e7d805bf",
       "name": "Quick Log",
-      "type": "Capture",
+      "type": "Macro",
       "command": true,
-      "appendLink": {
-        "enabled": false,
-        "placement": "replaceSelection",
-        "requireActiveFile": true,
-        "linkType": "link",
-        "displayText": "none",
-        "destination": {
-          "type": "activeFile"
+      "runOnStartup": false,
+      "macro": {
+        "id": "395db3b6-7af6-440d-a5c3-cbe7ade514be",
+        "name": "Quick Log",
+        "commands": [
+          {
+            "id": "63368d42-713f-4bf8-b724-02fc974956b5",
+            "type": "UserScript",
+            "name": "WaitForSync",
+            "path": "Workflows/WaitForSync.js",
+            "settings": {
+              "Timeout (seconds)": "2",
+              "Copy to clipboard on failure": true,
+              "Use selected text": true,
+              "Capture variable": "value"
+            }
+          },
+          {
+            "id": "e3171576-6ec7-4e77-ba83-743e35b4fbdf",
+            "name": "Write daily log",
+            "type": "NestedChoice",
+            "choice": {
+              "id": "8d0c8a79-d352-499b-8c81-851bbc7ae6aa",
+              "name": "Write daily log",
+              "type": "Capture",
+              "command": false,
+              "appendLink": {
+                "enabled": false,
+                "placement": "replaceSelection",
+                "requireActiveFile": true,
+                "linkType": "link",
+                "displayText": "none",
+                "destination": {
+                  "type": "activeFile"
+                }
+              },
+              "copyLinkToClipboard": false,
+              "captureTo": "{{DAILY}}",
+              "captureToActiveFile": false,
+              "captureToCanvasNodeId": "",
+              "activeFileWritePosition": "cursor",
+              "createFileIfItDoesntExist": {
+                "enabled": true,
+                "createWithTemplate": false,
+                "template": ""
+              },
+              "format": {
+                "enabled": true,
+                "format": "\n{{TIME}}: \n{{VALUE}}\n"
+              },
+              "insertAfter": {
+                "enabled": false,
+                "after": "# 📝 Quick Log",
+                "insertAtEnd": true,
+                "considerSubsections": false,
+                "createIfNotFound": false,
+                "createIfNotFoundLocation": "top",
+                "inline": false,
+                "replaceExisting": false,
+                "blankLineAfterMatchMode": "auto",
+                "promptHeading": false
+              },
+              "insertBefore": {
+                "enabled": false,
+                "before": "# 📅 Upcoming",
+                "createIfNotFound": false,
+                "createIfNotFoundLocation": "bottom"
+              },
+              "newLineCapture": {
+                "enabled": false,
+                "direction": "below"
+              },
+              "prepend": true,
+              "task": false,
+              "openFile": true,
+              "fileOpening": {
+                "location": "tab",
+                "direction": "vertical",
+                "mode": "default",
+                "focus": true
+              },
+              "templater": {
+                "afterCapture": "none"
+              },
+              "eachLine": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "55c78989-fbe0-44e6-aa62-3aab64f29bd9",
+      "name": "Reimburse Photo",
+      "type": "Macro",
+      "command": false,
+      "macro": {
+        "id": "09dda1bc-46b4-4f8d-abe7-8ca210687130",
+        "name": "Reimburse Photo",
+        "commands": [
+          {
+            "id": "91a0d275-0c38-4517-8f4f-ae446ca1b18d",
+            "type": "UserScript",
+            "name": "ReimbursePhoto",
+            "path": "Workflows/ReimbursePhoto.js",
+            "settings": {}
+          }
+        ]
+      },
+      "runOnStartup": false
+    },
+    {
+      "id": "3a8abea4-a44c-4c56-b080-567311828394",
+      "name": "sync todo from things3",
+      "type": "Multi",
+      "command": true,
+      "choices": [
+        {
+          "id": "6ebec2a3-0214-4723-92ee-7fdf2a860772",
+          "name": "sync today finished todo",
+          "type": "Macro",
+          "command": true,
+          "macro": {
+            "id": "ca3083ca-4ac2-431b-b6b2-159dd739ddf8",
+            "name": "sync today finished todo",
+            "commands": [
+              {
+                "id": "90710468-83ca-4690-b492-3e3979622bce",
+                "type": "UserScript",
+                "name": "ThingsFinished",
+                "path": "Workflows/ThingsFinished.js",
+                "settings": {}
+              }
+            ]
+          },
+          "runOnStartup": false
+        },
+        {
+          "id": "f00a8d56-e664-4308-acd5-d776bccbb3fc",
+          "name": "sync yesterday finished todo",
+          "type": "Macro",
+          "command": true,
+          "macro": {
+            "id": "08fd4fe7-28c1-4414-8795-6a0c54409ab8",
+            "name": "sync yesterday finished todo",
+            "commands": [
+              {
+                "id": "72f041ef-ff9d-44fb-a75b-c8b2a13f202f",
+                "type": "UserScript",
+                "name": "ThingsFinished",
+                "path": "Workflows/ThingsFinished.js",
+                "settings": {
+                  "Yesterday": true
+                }
+              }
+            ]
+          },
+          "runOnStartup": false
         }
-      },
-      "copyLinkToClipboard": false,
-      "captureTo": "{{DAILY}}",
-      "captureToActiveFile": false,
-      "captureToCanvasNodeId": "",
-      "activeFileWritePosition": "cursor",
-      "createFileIfItDoesntExist": {
-        "enabled": true,
-        "createWithTemplate": false,
-        "template": ""
-      },
-      "format": {
-        "enabled": true,
-        "format": "\n{{TIME}}: \n- {{VALUE}}\n"
-      },
-      "insertAfter": {
-        "enabled": false,
-        "after": "",
-        "insertAtEnd": true,
-        "considerSubsections": false,
-        "createIfNotFound": true,
-        "createIfNotFoundLocation": "top",
-        "inline": false,
-        "replaceExisting": false,
-        "blankLineAfterMatchMode": "auto",
-        "promptHeading": false
-      },
-      "insertBefore": {
-        "enabled": false,
-        "before": "",
-        "createIfNotFound": false,
-        "createIfNotFoundLocation": "top"
-      },
-      "newLineCapture": {
-        "enabled": false,
-        "direction": "below"
-      },
-      "prepend": true,
-      "task": false,
-      "openFile": true,
-      "fileOpening": {
-        "location": "split",
-        "direction": "vertical",
-        "mode": "default",
-        "focus": true
-      },
-      "templater": {
-        "afterCapture": "none"
-      },
-      "eachLine": false
+      ]
     }
   ],
   "inputPrompt": "single-line",
@@ -75,7 +175,7 @@
   "devMode": false,
   "templateFolderPaths": [],
   "announceUpdates": "major",
-  "version": "2.34.1",
+  "version": "2.35.2",
   "globalVariables": {},
   "onePageInputEnabled": false,
   "disableOnlineFeatures": true,

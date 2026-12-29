@@ -1,0 +1,7 @@
+/* Keep the Vim block steady in Normal and Visual modes. */
+.markdown-source-view .cm-editor .cm-scroller.cm-vimMode .cm-vimCursorLayer,
+.markdown-source-view .cm-editor .cm-vimMode .cm-fat-cursor {
+  animation: none !important;
+  opacity: 1 !important;
+}
+/* Leave Insert mode to the native blinking caret. */

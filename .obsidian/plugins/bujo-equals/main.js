@@ -3,6 +3,7 @@
 // The file keeps a real Markdown list item, so Enter, indent, folding and
 // Reading mode are all Obsidian's own list behaviour.
 const { Plugin } = require("obsidian");
+const { syntaxTree } = require("@codemirror/language");
 const { EditorState, RangeSetBuilder } = require("@codemirror/state");
 const { EditorView, Decoration, ViewPlugin } = require("@codemirror/view");
 
@@ -12,14 +13,18 @@ const MARK_CLASS = { "=": "bbe-eq", o: "bbe-o" };
 const markLine = Object.fromEntries(Object.entries(MARK_CLASS).map(([k, c]) => [k, Decoration.line({ class: c })]));
 const hide = Decoration.replace({});
 
-// Typing "= " on a blank line turns it into "- = ".
-const blankToItem = EditorState.transactionFilter.of((tr) => {
+// Typing "= " or "o " at the start of a line (blank or not) turns it into "- = " / "- o ".
+// Code blocks, math and frontmatter are left alone.
+const RAW_BLOCK = /codeblock|math|frontmatter/i;
+const markerToItem = EditorState.transactionFilter.of((tr) => {
   if (!tr.isUserEvent("input.type")) return tr;
   const head = tr.state.selection.main.head;
   const line = tr.state.doc.lineAt(head);
-  const m = /^(\s*)= $/.exec(line.text);
-  if (!m || head !== line.to) return tr;
-  return [tr, { changes: { from: line.from + m[1].length, insert: "- " }, sequential: true }];
+  const m = /^(\s*)[=o] $/.exec(line.text.slice(0, head - line.from));
+  if (!m) return tr;
+  const at = line.from + m[1].length;
+  if (RAW_BLOCK.test(syntaxTree(tr.startState).resolveInner(at, 1).name)) return tr;
+  return [tr, { changes: { from: at, insert: "- " }, sequential: true }];
 });
 
 // Live Preview: tag "- = " lines and hide the "= " (the bullet draws "=").
@@ -52,7 +57,7 @@ const eqItems = ViewPlugin.fromClass(class {
 
 module.exports = class BujoEquals extends Plugin {
   onload() {
-    this.registerEditorExtension([blankToItem, eqItems]);
+    this.registerEditorExtension([markerToItem, eqItems]);
     // Reading mode: strip the leading "= " and tag the <li>.
     this.registerMarkdownPostProcessor((el) => {
       for (const li of el.querySelectorAll("li:not(.task-list-item)")) {

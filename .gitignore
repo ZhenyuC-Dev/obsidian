@@ -47,3 +47,8 @@
 
 !Templates/**/*.js
 !Templates/**/*.css
+
+# Vim settings and cursor styling
+!obsidian.vimrc
+!.obsidian/snippets/
+!.obsidian/snippets/VimCursor.css

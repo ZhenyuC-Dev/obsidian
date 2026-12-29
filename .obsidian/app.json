@@ -10,5 +10,24 @@
     "margin": "0",
     "downscalePercent": 100
   },
-  "propertiesInDocument": "source"
+  "propertiesInDocument": "source",
+  "mobileToolbarCommands": [
+    "editor:undo",
+    "editor:redo",
+    "editor:insert-tag",
+    "editor:attach-file",
+    "editor:toggle-bullet-list",
+    "editor:indent-list",
+    "editor:set-heading",
+    "editor:unindent-list",
+    "editor:toggle-highlight",
+    "editor:toggle-blockquote",
+    "editor:toggle-comments",
+    "editor:insert-link",
+    "editor:toggle-numbered-list",
+    "editor:toggle-checklist-status",
+    "editor:configure-toolbar"
+  ],
+  "vimMode": true,
+  "focusNewTab": false
 }
