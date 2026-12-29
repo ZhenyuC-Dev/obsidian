@@ -23,11 +23,9 @@
 !.obsidian/plugins/easy typing/user-rules.json
 !.obsidian/themes/*/manifest.json
 
-# Local plugin, not in the community store, so keep its code
-!.obsidian/plugins/bujo-equals/*.js
-!.obsidian/plugins/bujo-equals/*.css
-!.obsidian/plugins/bujo-equals/test/
-!.obsidian/plugins/bujo-equals/test/*.mjs
+# Bujo Equals release files only
+!.obsidian/plugins/bujo-equals/main.js
+!.obsidian/plugins/bujo-equals/styles.css
 
 # Make.md code is kept too
 !.obsidian/plugins/make.md/main.js
